@@ -28,20 +28,34 @@ class PostController extends Controller
 }
 ```
 
-Laravel Leash fails four tests on it, and tells the agent where:
+Laravel Leash fails four tests on it, and tells the agent where. This is Pest's output, shortened (the line numbers count the `namespace` and `use` lines left out above):
 
 ```
-✗ only actions hold business logic (controllers)
-    Http/Controllers/PostController.php:13 ->latest()
-    Http/Controllers/PostController.php:21 ->update()
-    Http/Controllers/PostController.php:13 Post::where()
-    Http/Controllers/PostController.php:20 Post::create()
-✗ controllers do not validate inline
-    Http/Controllers/PostController.php:18 ->validate()
-✗ every write endpoint has a form request
-    POST posts
-✗ HTTP responses never contain the raw user or toArray() output
-    Http/Controllers/PostController.php:13 toArray()
+  ⨯ only actions hold business logic with dataset "controllers"
+  ⨯ controllers do not validate inline
+  ⨯ every write endpoint has a form request
+  ⨯ HTTP responses never contain the raw user or toArray() output
+
+   FAILED  Tests\Feature\Arch\ArchitectureTest > only actions hold business…
+  Failed asserting that two arrays are identical.
+  -Array &0 []
+  +Array &0 [
+  +    0 => 'Http/Controllers/PostController.php:13 ->latest()',
+  +    1 => 'Http/Controllers/PostController.php:21 ->update()',
+  +    2 => 'Http/Controllers/PostController.php:13 Post::where()',
+  +    3 => 'Http/Controllers/PostController.php:20 Post::create()',
+  +]
+
+   FAILED  Tests\Feature\Arch\ArchitectureTest > controllers do not validate…
+  +    0 => 'Http/Controllers/PostController.php:18 ->validate()',
+
+   FAILED  Tests\Feature\Arch\ArchitectureTest > every write endpoint has a…
+  +    0 => 'POST posts',
+
+   FAILED  Tests\Feature\Arch\ArchitectureTest > HTTP responses never contai…
+  +    0 => 'Http/Controllers/PostController.php:13 toArray()',
+
+  Tests:    4 failed, 32 passed (38 assertions)
 ```
 
 The agent reads the failures and rewrites it the way the rules describe:
@@ -106,8 +120,8 @@ php artisan test tests/Feature/Arch
 
 ### Requirements
 
-- PHP 8.2 or later, and Laravel with the default `app/` layout.
-- Pest, with `tests/Pest.php` binding `Tests\TestCase` to the `Feature` directory (the default when Laravel is installed with Pest).
+- PHP 8.2 or later, and Laravel with the default `app/` layout. Tested on PHP 8.6 with Laravel 12 and 13; the files use no syntax newer than 8.2, but older versions haven't been run.
+- Pest 3 or later, with `tests/Pest.php` binding `Tests\TestCase` to the `Feature` directory, which is what `pest --init` creates. The tests don't run on plain PHPUnit.
 - `nikic/php-parser`, which Laravel's dev dependencies already install.
 
 There is no package to require. The tests are two files in your own repository, so you can read them and change them.
@@ -150,7 +164,7 @@ There is no package to require. The tests are two files in your own repository, 
 - No `dd()`, `dump()`, `ray()`, `var_dump()` or `print_r()` is left in the code.
 - Static analysis errors are never silenced with `@phpstan-ignore`, a baseline or `ignoreErrors`.
 
-A directory your app doesn't have is skipped, so a fresh Laravel app passes all of them.
+A directory your app doesn't have is skipped, so a fresh `laravel/laravel` app passes all of them. The starter kits don't: the React kit fails seven tests out of the box, mostly for auth controllers that validate inline and write to the database.
 
 ## Using it on an existing app
 
