@@ -1,0 +1,10 @@
+{
+  "name": "laravel-leash",
+  "description": "Keeps AI coding agents inside a clean Laravel architecture: rules the agent reads, and Pest architecture tests that fail when it ignores them.",
+  "version": "0.1.0",
+  "author": { "name": "José Orlando", "url": "https://github.com/joseorlandofp" },
+  "homepage": "https://github.com/joseorlandofp/laravel-leash",
+  "repository": "https://github.com/joseorlandofp/laravel-leash",
+  "license": "MIT",
+  "keywords": ["laravel", "php", "pest", "architecture", "actions"]
+}

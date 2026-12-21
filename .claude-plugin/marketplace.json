@@ -1,0 +1,11 @@
+{
+  "name": "laravel-leash",
+  "owner": { "name": "José Orlando", "url": "https://github.com/joseorlandofp" },
+  "plugins": [
+    {
+      "name": "laravel-leash",
+      "source": "./",
+      "description": "Keeps AI coding agents inside a clean Laravel architecture: rules the agent reads, and Pest architecture tests that fail when it ignores them."
+    }
+  ]
+}
